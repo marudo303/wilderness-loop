@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101512">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Ein persönlicher American Experience Videoplayer mit YouTube-Clips, Zeitmarken und Endlosschleife.">
+  <title>Wilderness Loop — The American Experience</title>
+  <link rel="stylesheet" href="themes/base.css">
+  <link rel="stylesheet" href="themes/original.css">
+  <link rel="stylesheet" href="themes/christmas.css">
+  <link rel="stylesheet" href="themes/player-v3.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div><div class="eyebrow">Independent home cinema · The American Experience</div><h1>🌲 Wilderness <span style="color:var(--amber)">Loop</span></h1><div class="subtitle">Mountains · Logging · Trucks · Football · Rodeo</div></div>
+  <div class="badge">AMERICAN EXPERIENCE · V2.2 FOOTBALL-FIX</div>
+</div></header>
+<main class="container">
+  <nav class="main-nav" aria-label="Wilderness Loop Navigation">
+    <a href="index.html">← EDITION WECHSELN</a><div class="nav-tools"><button class="btn" id="open-playlist" type="button" aria-controls="playlist" aria-expanded="false">☷ Playlist</button><button class="btn" id="open-editor" type="button" aria-controls="editor" aria-expanded="false">✎ Editor</button><button class="btn" id="open-settings" type="button" aria-controls="settings-panel" aria-expanded="false">⚙ Einstellungen</button><button class="btn" id="open-info" type="button" aria-controls="info-panel" aria-expanded="false">ⓘ Quellen &amp; Tests</button></div>
+  </nav>
+  <section id="playlist" class="playlist-home box hidden" aria-label="Playlistübersicht">
+    <div class="drawer-head"><strong>Playlistübersicht</strong><button class="btn btn-small" id="close-playlist" type="button">✕ Schließen</button></div><div class="playlist-hero">
+      <div><div class="eyebrow">DEINE SAMMLUNG · 5 KAPITEL</div>
+       <h2 class="playlist-title">🎞️ THE 10-HOUR EXPERIENCE</h2>
+       <p>75 Clips · 10 Stunden geplanter Bildmix · College Football statt gesperrter NFL-Quellen</p>
+       <div class="warning">🟠 <strong>V2.2 Football-Test:</strong> Die NFL-Videos waren auf deinem iPad wegen Einbettungssperre (Fehler 150) blockiert. 15 Football-Positionen sind jetzt mit fünf längeren College-Football-Quellen bestückt. Deren Einbettbarkeit ist noch <strong>nicht bestätigt</strong>. Mit „🏈 Quellen testen“ werden sie im Player geprüft. Bei Fehlern versucht der Player eine andere Football-Quelle; wenn alle gesperrt sind, ersetzt vorübergehend ein bereits bei dir getesteter Naturclip die Position. Deine eigenen Änderungen bleiben erhalten.</div>
+      </div>
+      <div class="playlist-actions"><button type="button" class="btn btn-primary" id="btn-playlist-start">▶ 10H-PLAYLIST STARTEN</button><a href="#player" class="btn btn-quiet">Zum Player ↓</a></div>
+    </div>
+    <div class="playlist-stats" id="playlist-stats"></div>
+    <div class="playlist-filters"><h3>ABLAUF & YOUTUBE-QUELLEN</h3><span class="dim">Clip wählen, Videoquelle öffnen oder Zeitmarke im Editor ändern.</span></div>
+    <div class="playlist-blocks" id="playlist-blocks"></div>
+  </section>
+  <div class="layout">
+    <section id="player">
+      <div class="box">
+        <div class="video-shell" id="video-shell">
+          <div id="yt-player"></div>
+          <div id="cover" class="cover"><div class="symbol">🏔️</div><h2>American Experience</h2><p>Dein persönlicher Video-Mix. Klicke auf START, um die YouTube-Ausschnitte stumm abzuspielen.</p><button type="button" class="btn btn-primary" id="cover-start">▶ VIDEO-SCHLEIFE STARTEN</button></div>
+          <button class="tv-reveal hidden" type="button" id="tv-reveal" aria-label="TV-Bedienung einblenden">⌄</button><div class="theater-actions hidden" id="theater-actions"><button class="btn btn-small" id="theater-next" type="button">⏭ Weiter</button><button class="btn btn-small" id="theater-fill" type="button" aria-pressed="true" title="Bildfüllende Wiedergabe: kann Bildränder abschneiden">🔎 Füllen: AN</button><button class="btn btn-small" id="theater-close" type="button">✕ Schließen</button></div>
+        </div>
+        <div class="box-pad">
+          <div class="now"><span class="chip" id="now-category">BEREIT</span><strong id="now-title">Deine American Experience wartet</strong></div>
+          <div class="meter"><div class="meter-fill" id="meter"></div></div>
+          <div class="under-meter"><span id="elapsed">00:00</span><span id="total">00:00</span></div>
+          <div class="playbar">
+            <button type="button" class="btn btn-primary" id="btn-play">▶ START</button>
+            <button type="button" class="btn" id="btn-next">⏭ NÄCHSTER CLIP</button>
+            <button type="button" class="btn" id="btn-cinema">⛶ BEAMER-/KINOMODUS</button>
+            <button type="button" class="btn btn-quiet" id="btn-good" title="Aktuellen Clip als passend markieren">👍 PASST</button>
+            <button type="button" class="btn btn-quiet" id="btn-bad" title="Aktuellen Clip zur Überarbeitung markieren">👎 ÄNDERN</button>
+          </div>
+          <div class="category-heading"><span>DEIN PROGRAMM · Kategorien filtern</span><button class="btn btn-small" type="button" id="categories-all">Alle aktivieren</button></div><div class="category-controls" id="category-controls" aria-label="Kategorien"></div><p class="dim" id="filter-summary"></p>
+          <div id="status" class="message" role="status">Tipp: Auf dem iPad zuerst auf START tippen. Die Videos bleiben stumm, damit die automatische Wiedergabe möglichst zuverlässig funktioniert.</div>
+          <div class="statbar"><div>🎞️ Clips: <strong id="count">0</strong></div><div>⏱️ Grundlaufzeit: <strong id="duration">0 Min.</strong></div><div>📺 Ausgabe: <strong>iPad / Beamer</strong></div></div>
+        </div>
+      </div>
+      <section class="box hidden utility-panel" id="settings-panel"><div class="drawer-head"><strong>Wiedergabeeinstellungen</strong><button class="btn btn-small" id="close-settings" type="button">✕ Schließen</button></div><div class="box-pad settings-grid">
+            <button type="button" class="btn" id="btn-mode">🔀 SMART MIX: AUS</button>
+            <button type="button" class="btn active" id="btn-loop">🔁 LOOP: AN</button><button class="btn" id="btn-watchdog" type="button" aria-pressed="true">Watchdog: AN</button><p class="dim">Bei ausbleibendem Fortschritt nach 25 Sekunden zum nächsten Clip. Manuelle Pause bleibt unberührt.</p></div></section><section class="box hidden utility-panel" id="info-panel"><div class="drawer-head"><strong>Quellen &amp; Kompatibilität</strong><button class="btn btn-small" id="close-info" type="button">✕ Schließen</button></div><div class="box-pad"><p>Der Source Check prüft jede eindeutige aktive YouTube-Quelle auf tatsächlichen Zeitfortschritt am gewählten Startpunkt. Keine Aussage über Rechte, gesamte Videolänge oder spätere Verfügbarkeit.</p><div class="side-tools"><button class="btn btn-primary" id="source-check" type="button">▶ Quellen prüfen</button><button type="button" class="btn btn-small" id="football-test-btn">🏈 Quellen testen</button><button type="button" class="btn btn-small" id="report-btn">⬇ Testbericht</button><button class="btn" id="source-stop" type="button" disabled>Test abbrechen</button></div><p id="source-status" role="status" class="dim">Noch kein Test durchgeführt.</p><div id="source-results" class="source-results"></div></div></section><div class="notice hidden" id="youtube-notice"><strong>Wichtig für iPad und YouTube:</strong> Automatisches Weiterschalten funktioniert nur bei einbettbaren Videos und kann durch Werbung oder iPadOS eingeschränkt werden. Falls ein Video nicht startet, erneut auf START drücken oder NÄCHSTER CLIP wählen. Dieser Player lädt keine Videos herunter.</div>
+      <div class="box edit-panel hidden" id="editor"><div class="drawer-head"><strong>Clip-Editor</strong><button class="btn btn-small" id="close-editor" type="button">✕ Schließen</button></div>
+        <div class="box-pad"><div class="section-head"><h2 class="section-title" id="edit-heading">+ YouTube-Ausschnitt hinzufügen</h2><span class="dim">Bibliothek bearbeiten</span></div>
+          <form id="clip-form">
+            <div class="formgrid">
+              <div class="span2"><label for="clip-url">YouTube-Link</label><input id="clip-url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" autocapitalize="off" required></div>
+              <div class="span2"><label for="clip-title">Titel</label><input id="clip-title" maxlength="100" placeholder="z. B. Montana im Sonnenuntergang" required></div>
+              <div><label for="clip-start">Startzeit (mm:ss)</label><input id="clip-start" placeholder="02:00" value="00:00" inputmode="text" required></div>
+              <div><label for="clip-end">Endzeit (mm:ss)</label><input id="clip-end" placeholder="06:00" value="05:00" inputmode="text" required></div>
+              <div class="span2"><label for="clip-category">Kategorie</label><select id="clip-category"><option value="nature">🏔️ Natur & Wildlife</option><option value="logging">🪓 Holzfäller & Forst</option><option value="trucks">🚛 Trucks & Offroad</option><option value="football">🏈 Football</option><option value="western">🤠 Western & Rodeo</option></select></div>
+            </div>
+            <p class="hint">Beispiel: Start 02:00, Ende 06:00 bedeutet 4 Minuten Wiedergabe. Die Zeiten sollten innerhalb der tatsächlichen Videolänge liegen.</p>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="save-clip">+ CLIP SPEICHERN</button><button class="btn btn-quiet hidden" id="cancel-edit" type="button">Abbrechen</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <aside class="box hidden" id="library-panel" aria-label="Clips und Reihenfolge">
+      <div class="side-head"><div class="section-head" style="margin-bottom:2px"><h2 class="section-title">🎞️ Clips & Reihenfolge</h2><span class="dim" id="count-side">0 Clips</span></div>
+        <div class="lightweight">Antippen, bearbeiten, verschieben – alles direkt hier.</div>
+        <div class="side-tools"><button type="button" class="btn btn-small" id="export-btn">⬇ Backup</button><button type="button" class="btn btn-small" id="import-btn">⬆ Importieren</button><button type="button" class="btn btn-small" id="reset-btn">↺ V2.2 laden</button><input type="file" accept=".json,application/json" id="import-file" class="hidden"></div>
+      </div>
+      <div class="list" id="clip-list"></div>
+      <div class="box-pad lightweight" style="border-top:1px solid var(--line)">🔀 <strong>Smart Mix:</strong> Natur 45 %, Holz 15 %, Trucks 15 %, Football 15 %, Western 10 %. Es werden verfügbare Clips ausgewählt und möglichst abwechslungsreich gemischt.<br><br>💾 Deine Änderungen werden automatisch <strong>in diesem Browser auf diesem Gerät</strong> gespeichert. Mit „Backup“ kannst du sie als Datei sichern oder auf ein anderes Gerät übertragen. Über 👍 und 👎 bewertest du Clips; mit „Testbericht“ kannst du deine Bewertungen und technische Probleme als Datei exportieren.</div>
+    </aside>
+  </div>
+  <footer>Privates, unabhängiges Video-Projekt. Die Videos werden über den offiziellen YouTube-Einbettungsplayer wiedergegeben. Internet erforderlich.</footer>
+</main>
+<script src="playlists/original.js"></script>
+<script src="playlists/christmas.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/editions.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* Phase 2 visual assets; existing player and storage logic unchanged. */
+:root[data-edition="christmas"]{--bg:#0b1c1c;--panel:#142c26;--panel2:#203a32;--line:#88704a;--txt:#fff2d6;--muted:#c7cfc2;--amber:#edc783;--amber2:#ac783e;--green:#a6c4ac}
+[data-edition="christmas"] body{background:linear-gradient(180deg,#081a23d9,#101e1bee 420px),url('../assets/backgrounds/christmas.webp') center top/100% auto no-repeat,#101e1b}
+[data-edition="christmas"] .top{background:linear-gradient(90deg,#0b201eea,#4b1825db),url('../assets/backgrounds/christmas.webp') center 35%/cover;border-color:#bc9457;position:relative;padding-top:34px}
+[data-edition="christmas"] .top:before{content:'';position:absolute;inset:0 0 auto;height:29px;pointer-events:none;background:url('../assets/decorations/lights.svg') repeat-x top left/300px 33px}
+[data-edition="christmas"] .top h1{font-family:Georgia,serif;letter-spacing:.035em;text-shadow:0 2px 1px #573416,0 4px 15px #000}
+[data-edition="christmas"] .badge{background:#511d2a;color:#f5d399;border-color:#c49b58}
+[data-edition="christmas"] .container{display:flex;flex-direction:column}[data-edition="christmas"] .main-nav{order:0}[data-edition="christmas"] .layout{order:1}[data-edition="christmas"] .playlist-home{order:2;margin-top:22px}[data-edition="christmas"] footer{order:3}
+[data-edition="christmas"] .cover{background:linear-gradient(90deg,#07141c8a,#07141c30 48%,#07141c70),linear-gradient(0deg,#091b18ac,transparent 75%),url('../assets/backgrounds/christmas.webp') center/cover;isolation:isolate;text-shadow:0 2px 8px #000,0 0 20px #000}
+[data-edition="christmas"] .cover:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#fff7 1.5px,transparent 2.5px);background-size:103px 127px,173px 199px;animation:snowfall 18s linear infinite}
+@keyframes snowfall{to{background-position:30px 127px,-35px 199px}}
+[data-edition="christmas"] .cover .symbol{font-size:0;background:url('../assets/logos/wilderness-mark.svg') center/contain no-repeat;width:clamp(110px,22vw,220px);height:57px;justify-self:center;filter:drop-shadow(0 1px 6px #000)}
+[data-edition="christmas"] .cover h2{font-family:Georgia,serif;color:#ffebc1;font-size:clamp(23px,3vw,43px);line-height:1.04}
+[data-edition="christmas"] .cover p{color:#fff3dd;max-width:390px}
+[data-edition="christmas"] .btn-primary{background:linear-gradient(180deg,#efd8a4,#b88642);border-color:#f1ce89;color:#271a0a;box-shadow:0 2px 12px #0005}
+[data-edition="christmas"] .btn.active{background:#501c2b;color:#f3d09a}
+[data-edition="christmas"] .playlist-hero{background:linear-gradient(90deg,#451823f2,#153328b5),url('../assets/backgrounds/cabin-detail.webp') right center/auto 100% no-repeat}
+[data-edition="christmas"] .playbar{padding:10px;background:linear-gradient(180deg,#4a1b29,#29151c);border:1px solid #ae8751;border-radius:10px}
+[data-edition="christmas"] .winter-legend{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0;padding:8px;border:1px solid #94754e;border-radius:10px;background:linear-gradient(180deg,#183c2b,#0d241b)}
+.winter-legend div{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:center;text-align:center;padding:5px 2px;border:1px solid #a68a5633;border-radius:5px;font:10px/1.2 Georgia,serif;color:#f3d8a6;min-height:65px}.winter-legend img{width:30px;height:30px}
+@media(max-width:520px){[data-edition="christmas"] .winter-legend{grid-template-columns:repeat(3,minmax(0,1fr))}[data-edition="christmas"] .cover .symbol{height:35px}[data-edition="christmas"] .cover{padding:10px}[data-edition="christmas"] .cover p{font-size:11px;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){[data-edition="christmas"] .cover:before{animation:none}}
